@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Τα νέα της μαμάς — 4 Δεκεμβρίου 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --blue:    #0d47a1;
+            --blue-light: #1565c0;
+            --sky:     #e3f2fd;
+            --gold:    #f9a825;
+            --white:   #ffffff;
+            --text:    #1a1a2e;
+            --muted:   #546e7a;
+            --border:  #cfd8dc;
+            --card-bg: #ffffff;
+            --page-bg: #f0f4f8;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        header {
+            background: linear-gradient(135deg, var(--blue) 0%, #1a237e 100%);
+            color: var(--white);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 38px,
+                rgba(255,255,255,0.04) 38px,
+                rgba(255,255,255,0.04) 40px
+            );
+        }
+        .header-inner {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 2.5rem;
+            text-align: center;
+        }
+        .meander {
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold) 0px, var(--gold) 8px,
+                transparent 8px, transparent 12px,
+                var(--gold) 12px, var(--gold) 16px,
+                transparent 16px, transparent 20px
+            );
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        .site-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .header-date {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        .intro {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.9);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .meander-bottom {
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold) 0px, var(--gold) 8px,
+                transparent 8px, transparent 12px,
+                var(--gold) 12px, var(--gold) 16px,
+                transparent 16px, transparent 20px
+            );
+            margin-top: 2rem;
+            opacity: 0.9;
+        }
+
+        /* ── Audio bar ── */
+        .audio-bar {
+            background: var(--blue);
+            color: var(--white);
+            padding: 1.25rem 1.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .audio-bar--pending {
+            background: #37474f;
+            padding: 1rem 1.5rem;
+            justify-content: center;
+        }
+        .big-play-btn {
+            background: #FFD600;
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 560px;
+            padding: 1.1rem 1rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            transition: transform 0.12s, background 0.12s;
+        }
+        .big-play-btn:active { transform: scale(0.97); background: #FFC400; }
+        .progress-wrap {
+            width: 100%;
+            max-width: 560px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #FFD600;
+            border-radius: 4px;
+            transition: width 0.5s linear;
+        }
+        .audio-duration-label {
+            font-size: 0.78rem;
+            opacity: 0.7;
+        }
+        .audio-pending {
+            font-size: 1rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        /* ── Main layout ── */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        /* ── Section heading ── */
+        .section-block {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem 1.5rem 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 2px 12px rgba(13,71,161,0.08);
+            border: 2px solid var(--border);
+        }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid var(--blue);
+        }
+        .section-flag { font-size: 2rem; }
+        .section-heading h2 {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.6rem;
+            color: var(--blue);
+            font-weight: 700;
+        }
+        .section-count {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--muted);
+            background: var(--sky);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ── Card grid ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(13,71,161,0.12);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .source {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+        .card-title {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text);
+        }
+        .card-summary {
+            font-size: 1.1rem;
+            line-height: 1.65;
+            color: #263238;
+            flex: 1;
+        }
+        .read-more {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--blue);
+            text-decoration: none;
+            align-self: flex-start;
+        }
+        .read-more:hover { text-decoration: underline; }
+
+        /* ── Top extras (nameday + joke, shown between player and header) ── */
+        .top-extras {
+            max-width: 900px;
+            margin: 1.25rem auto 0;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .top-extras .extra-block {
+            flex: 1;
+            min-width: 260px;
+            margin-bottom: 0;
+        }
+
+        /* ── Nameday & Joke blocks ── */
+        .extra-block {
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2.5rem;
+        }
+        .extra-block h3 {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .nameday-block {
+            background: #e8f4fd;
+            border: 2px solid #90caf9;
+        }
+        .nameday-block h3 { color: #1565c0; }
+        .nameday-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.5rem;
+            padding: 0;
+        }
+        .nameday-list li { font-size: 1.15rem; }
+        .nd-date { font-size: 0.95rem; color: var(--muted); }
+        .weather-block {
+            background: #e8f5e9;
+            border: 2px solid #a5d6a7;
+        }
+        .weather-block h3 { color: #2e7d32; }
+        .weather-list { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+        .weather-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+        }
+        .w-emoji { font-size: 1.8rem; width: 2.2rem; text-align: center; }
+        .w-text { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+        .w-day { font-weight: 600; }
+        .w-desc { font-size: 0.95rem; color: #546e7a; }
+        .w-temp { font-weight: 600; white-space: nowrap; }
+        .joke-block {
+            background: #fffde7;
+            border: 2px solid #ffe082;
+        }
+        .joke-block h3 { color: #f57f17; }
+        .joke-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            font-style: italic;
+            color: #37474f;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--blue);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        @media (max-width: 480px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .section-heading h2 { font-size: 1.35rem; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    
+        <div class="audio-bar" id="podcast-bar">
+            <audio id="podcast-audio" preload="auto" playsinline>
+                <source src="narration_20261204.mp3?v=202612040520" type="audio/mpeg">
+            </audio>
+            <button class="big-play-btn" id="play-btn">
+                🔊 ΠΑΤΑ ΕΔΩ ΓΙΑ ΝΑ ΠΑΙΞΕΙ
+            </button>
+            <div class="progress-wrap" id="progress-wrap">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="audio-duration-label">🎙️ Τα νέα της μαμάς &nbsp;·&nbsp; ~5 λεπτά &nbsp;·&nbsp; 4 Δεκεμβρίου 2026</span>
+        </div>
+        <script>
+        (function() {
+            var audio = document.getElementById('podcast-audio');
+            var btn   = document.getElementById('play-btn');
+            var bar   = document.getElementById('progress-bar');
+            var wrap  = document.getElementById('progress-wrap');
+
+            function setBtn(playing) {
+                btn.textContent = playing ? '⏸ ΠΑΥΣΗ' : '🔊 ΠΑΤΑ ΕΔΩ ΓΙΑ ΝΑ ΠΑΙΞΕΙ';
+            }
+
+            btn.addEventListener('click', function() {
+                if (audio.paused) { audio.play(); } else { audio.pause(); }
+            });
+
+            wrap.addEventListener('click', function(e) {
+                var rect = wrap.getBoundingClientRect();
+                audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+            });
+
+            audio.addEventListener('play',  function() { setBtn(true);  });
+            audio.addEventListener('pause', function() { setBtn(false); });
+            audio.addEventListener('ended', function() { setBtn(false); bar.style.width='100%'; });
+            audio.addEventListener('timeupdate', function() {
+                if (audio.duration) {
+                    bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+                }
+            });
+
+            audio.play().catch(function() {});
+        })();
+        </script>
+
+    <div class="top-extras">
+        
+        
+        <div class="extra-block nameday-block">
+            <h3>🎂 Ποιοι γιορτάζουν</h3>
+            <ul class="nameday-list"><li><strong>Βαρβάρα</strong> <span class="nd-date">— Παρασκευή 4 Δεκεμβρίου</span></li><li><strong>Σάββας</strong> <span class="nd-date">— Σάββατο 5 Δεκεμβρίου</span></li><li><strong>Νίκος, Νικολέτα</strong> <span class="nd-date">— Κυριακή 6 Δεκεμβρίου</span></li></ul>
+        </div>
+        
+        <div class="extra-block joke-block">
+            <h3>😄 Το αστείο της εβδομάδας</h3>
+            <p class="joke-text">Ένας Κρητικός περπατάει στην παραλία και βρίσκει ένα παλιό λυχνάρι. Το τρίβει και — πουφ! — βγαίνει ένα τζίνι. «Θα σου πραγματοποιήσω μία ευχή.» «Θέλω μια γέφυρα από το Ηράκλειο μέχρι τον Πειραιά, να πηγαίνω με το αυτοκίνητο.» «Ωχ, αυτό είναι πολύ δύσκολο. Τόσες κολόνες μέσα στο πέλαγος, τόσο τσιμέντο… Ζήτα κάτι άλλο.» Ο άνθρωπος σκέφτεται λίγο: «Τότε θέλω να καταλαβαίνω τι σκέφτεται η γυναίκα μου.» Το τζίνι ξύνει το κεφάλι του και λέει: «Τη γέφυρα… με δύο λωρίδες τη θέλεις ή με τέσσερις;»</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="meander"></div>
+        <div class="header-inner">
+            <p class="site-label">Εβδομαδιαία Έκδοση · Podcast</p>
+            <h1>Τα νέα της μαμάς 🇬🇷</h1>
+            <p class="header-date">4 Δεκεμβρίου 2026</p>
+            <p class="intro">Η εβδομάδα 30 Νοεμβρίου - 6 Δεκεμβρίου 2026 φέρνει σπουδαία νέα για την Ελλάδα: η χώρα αναδεικνύεται σε διεθνή ακαδημαϊκό κόμβο, η Ρουμανία ζητά τη δημοσιονομική της τεχνογνωσία, ενώ η Jennifer Lopez επιστρέφει στο Καλλιμάρμαρο. Παγκοσμίως, εντυπωσιακές καινοτομίες στην ανακύκλωση, τη φύση και την τεχνολογία δίνουν λόγους αισιοδοξίας.</p>
+        </div>
+        <div class="meander-bottom"></div>
+    </header>
+
+    <main>
+        <div class="section-block">
+            <div class="section-heading">
+                <span class="section-flag">🇬🇷</span>
+                <h2>Νέα από την Ελλάδα</h2>
+                <span class="section-count">10 ειδήσεις</span>
+            </div>
+            <div class="card-grid">
+                
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#6d28d9">Εκπαίδευση</span>
+                <span class="source">Liberal.gr</span>
+            </div>
+            <h3 class="card-title">Η Ελλάδα εξελίσσεται σε διεθνή ακαδημαϊκό κόμβο έρευνας και καινοτομίας</h3>
+            <p class="card-summary">Η χώρα μας κερδίζει διεθνή αναγνώριση ως κέντρο έρευνας, εκπαίδευσης και καινοτομίας, προσελκύοντας ενδιαφέρον από το εξωτερικό.</p>
+            <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQcmZ5T1gxZnVPVXhQclZMVTd0NENJMVpDdlRoTlVkZTNoc0YxN2VSUEQtaldZb3RiZl9ZSmRLTUdaSjVGcnhHM3hlc0FFQTZrU3p3WkJnSjRRYldMSEJWQVR3YUhVRURBMEI0Zm4wOWdSTlZHa0s1U2R3WnNIUmh6WjFLLU5iN1RuOElwbE45SFdvVUhRVVFtbE9qMXFjZU5JdGxSZElLNGtGRDdZeWw3bHJsMNIBuAFBVV95cUxPTDFEUzFfcjFxMzF4a09jb29tMndycVA1R2d3UEo1b3Z5ZkdMODhhN3Q0X2NIaGNvQmRRbnQtMmRORTFBeHlJdklXRG9INUkzcVVPRVpQLUdpZDZmakxjZjBaODhPVTZOaHFzRHpVZE41cDFsNWtYeXNYMjFoRlZOYXZWcDJJTF9NUUtTcmFzOFpzV2gySDI5aGx4QzdyaW5qUmxWd2E4U0Z5aGZaZUJkcThBR1RyQzhH" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#0369a1">Οικονομία</span>
+                <span class="source">Kathimerini</span>
+            </div>
+            <h3 class="card-title">Η Ρουμανία παίρνει μαθήματα από την Ελλάδα για τη μείωση του χρέους</h3>
+            <p class="card-summary">Σύμφωνα με το Bloomberg, η Ελλάδα εξάγει πλέον δημοσιονομική τεχνογνωσία και η Ρουμανία στρέφεται στην Αθήνα για να μάθει πώς να εξυγιάνει τα οικονομικά της.</p>
+            <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQWTQ3V3hfZHBsN0cwWkJRT2VSSGl0Ykg3a1ZFZmtGNXNqZ08wRmUzUUkyVHJhNnd5dHc3T1A2MGNpT3VfQXhta2UxSFlWYU16QkFWNnF5OHgtaWxrRXVVTFotWUVpNUU2enZwZDJFU3RIaU0tbUZyazRxWERCMzJ1aTYtb1RYb28wTDNCOVprVHRGNTZsejRIM1ZYRkM2S1lEdHlCQ21Ebld6Z2hMbE1ocmdURQ" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#7c3aed">Πολιτισμός</span>
+                <span class="source">CNN.gr</span>
+            </div>
+            <h3 class="card-title">Η Jennifer Lopez έρχεται στο Καλλιμάρμαρο τον Ιούλιο του 2027</h3>
+            <p class="card-summary">Η παγκόσμια pop star επιστρέφει στην Ελλάδα για μια μεγάλη συναυλία στο εμβληματικό Παναθηναϊκό Στάδιο, γεγονός που αναμένεται με μεγάλο ενθουσιασμό.</p>
+            <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxOVF92RTk0YmVUb2dXTjdpZFRuUzE5RWtXSklvVmlQc2JISWxJajdTMF8wTmJKRHN3VHBDVzZjQTZWMFNhaVdrekcwLVd4aHlZV1c2ZFRTS1NKeXNwZkxWdE9RbHlpUzVmY3NGRF9XWDRaNUpTc3M4eE1CeGhZZUdXTHlIRy1HcVBtOVFaU3l4UEJSUkNYVzVSaU1RWUZrdnA2RmRtOS1mbERBR0lQLVF4YTQyR0txM3dYakplbUVjZjBSNkUtMVdqSmFfV3V0YkR1UlhnakpsazhQT0RUTnhR" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#0369a1">Οικονομία</span>
+                <span class="source">Capital.gr</span>
+            </div>
+            <h3 class="card-title">Η JP Morgan τοποθετεί την Ελλάδα στην κορυφή των ευρωπαϊκών τραπεζικών αγορών για το 2027</h3>
+            <p class="card-summary">Η JP Morgan επιλέγει την Ελλάδα ως κορυφαία επενδυτική επιλογή στην Ευρώπη για το 2027, με την Εθνική Τράπεζα στα top picks.</p>
+            <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOU1BGaG94YzgzRGU1NjZfenRIblktRlNtdWwxcnpFVDIwbjhCNzBPVDVrTHNaTm5QOVotMG50LUFBZTBhakgzbk41X1V1QnZvMnhRb2Etd0Mtc0xrT0syX1ZjQ0l1Z2FWeUphUDJTUXY2cm1BaHJqRk5jT1ZUTF9JSEhhVDFlYXNPRER2ZENEd2pqTUtWTlNPMGZyVUFzMFo1RG1iU0dVOTNMal8xV19wUWRBSW9TLTJxT2R6QUZqaGtXSXB5R3RvSWFTNmRDeUYzMXV1NXU0N01YYzJMYWJrd3Jnb2VNX0U" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#7c3aed">Πολιτισμός</span>
+                <span class="source">Neos Kosmos</span>
+            </div>
+            <h3 class="card-title">Ελληνικές παραδόσεις τυροκομίας εντάχθηκαν στην άυλη κληρονομιά της UNESCO</h3>
+            <p class="card-summary">Οι αιωνόβιες παραδόσεις τυροκομίας των ελληνικών νησιών κέρδισαν επίσημη αναγνώριση από την UNESCO, αναδεικνύοντας τον πλούτο της ελληνικής γαστρονομικής κληρονομιάς.</p>
+            <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOU0VHdTg2aVFzdXdfUEJJNlVRdHlLUXBaSk9uNHBLVFJYNXVpVVdmQ3lEeVFUbXVsZm8wYUdhSzNpdEVzdHNrWGJvRVpoYmdrQVpxR1Q4cUhIaHdFdjhmejhvellqMGpmM2hxM1ZrWGdQaHBvV0lWMmRtZE93M3I5V3A0WmZrTjBRdmswUndWNURqT1VnR09XWDRPeHpYeF9SaGc2ZUVyYmpLSS1qRDdMVGJvVEgwSU1Lb2c" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#7c3aed">Πολιτισμός</span>
+                <span class="source">Smithsonian Magazine</span>
+            </div>
+            <h3 class="card-title">Το παλαιό Μουσείο Ακρόπολης ξανανοίγει μετά από 20 χρόνια με αρχαιότητες και σύγχρονη τέχνη</h3>
+            <p class="card-summary">Το ιστορικό κτίριο στην Ακρόπολη επαναλειτουργεί με μια μοναδική έκθεση που συνδυάζει αρχαία και σύγχρονη τέχνη σε διάλογο που υπερβαίνει τον χρόνο.</p>
+            <a href="https://news.google.com/rss/articles/CBMiqwJBVV95cUxOODRQUS1wLWJQdWJfcWVVcHRINmRFRzdzTWlkRy1feGJ3S3dHN1JNcXBBN09WVGpsV3dwTnplN1F2M3dTTE81MTRQTEhoc2R3Szh0ZWI0QVNwMFQ2VGRNVXExdWdpamEwd1h5S0dTU000RlVPZV9menAwRE5rNEcxdzFVOHNyZnNSZXo0a1ZMdG9WT2dmX0N5R0FPakw3c0VOSDROUnNqUkN2N0F6NkZhZGxqZHpLQnZ5UkR1SEJhT3VoUEhUN3VqYWZNMDRWd2laMDR1TnhCbGFPbGlHSmNVRl9QZFh1QjFNbFowN2F4WHNZbmI3YVhtYVdyT2M1VFNDam1XaXJaMWJZQnBWQ0pJNWpNeW9SbHp4aHhtZHFSVndUc1NiLUZZX1I3RQ" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#7c3aed">Πολιτισμός</span>
+                <span class="source">The National Herald</span>
+            </div>
+            <h3 class="card-title">Έκθεση επαναπατρισμένων αρχαιοτήτων εγκαινιάστηκε στην Αθήνα</h3>
+            <p class="card-summary">Η υπουργός Πολιτισμού Μενδώνη εγκαινίασε έκθεση με επαναπατρισμένες αρχαιότητες, σηματοδοτώντας νέα επιτυχία στις διεθνείς διεκδικήσεις της Ελλάδας.</p>
+            <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM3BIWVJYMGlxTks0NmVjMFctU29sQTM2S3NGeGNQQTg5M3JWV0VwOHVTTW9kc3VLbUxORXpiYnAtSHlvUGpBX21WZG1aVUV3dTctaTRrbnVtcU5XY0tiZ0ZieUJxNWxWNkI3SnQ5Yl96dVFNbWxXVmcybURpRllKZmdIWUlsZWxqLW9YLUpTU2VCY194bDEzWHBqZ0NiM05SNDB3b2t0RXNDRW5JcndNdXhOWjFlMkM5amZiWW5ueERlUW8" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#16a34a">Περιβάλλον</span>
+                <span class="source">Μακεδονικό Πρακτορείο Ειδήσεων</span>
+            </div>
+            <h3 class="card-title">Η Ελλάδα στοχεύει να εξάγει πράσινα δομικά υλικά και καινοτομία στην κατασκευή</h3>
+            <p class="card-summary">Ο υπουργός Καλαφάτης ανακοίνωσε φιλόδοξο σχέδιο εξαγωγής πράσινης κατασκευαστικής τεχνογνωσίας, τοποθετώντας την Ελλάδα στην πρωτοπορία της βιώσιμης ανάπτυξης.</p>
+            <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSGhzeFVBbHRrUHFQX3dWMy1ZLU5YZTNuVkxfaTFxdE1iVDNKTzZiNEtqWFYwbDBoaWJHdVg2RDdvM1VNa0h1Vlk0QzMwaklMNXItVldjSkR1SDVSODJ5dmdtXzlzeWx4clNkSklpSmZoeXZfTmpHT2dzazFrbmQwa2xRcXFLRDFEX2RRVE05QjRXZmZhX0I5cHNBQ0xTaW1nY2w1YXI2T3dxVEFaUG92NU9udE9BY2w5M2JKRERON3FySFFMdF9NbQ" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#7c3aed">Πολιτισμός</span>
+                <span class="source">GreekReporter.com</span>
+            </div>
+            <h3 class="card-title">2.000 χρόνια πριν: Ποίημα αποκαλύπτει ότι η αρχαία Ελλάδα είχε ακμαία ποπ κουλτούρα</h3>
+            <p class="card-summary">Ένα αρχαίο ποίημα 2.000 ετών αποκαλύπτει ότι η ψυχαγωγία και η λαϊκή κουλτούρα ήταν αναπόσπαστο κομμάτι της αρχαίας ελληνικής ζωής.</p>
+            <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE55dXVCMEhJNXUzRXNQUXpBZVlpcnZtTzFPZTFuUk9kS1IycXFsaGJyekZQQmxZZXZuX1RGNlR4N2RzMkdmdERzb0dEc3YyNHoxRWRfVjBmY0IzN3QyTzU0OUFmaUIxSm5jelM2aVNmczVBZw" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#d97706">Κοινωνία</span>
+                <span class="source">in.gr</span>
+            </div>
+            <h3 class="card-title">Η απίθανη περιπέτεια του Μπλούμπερι: Ο γάτος που ταξίδεψε 900 χλμ. μέσα σε δέμα</h3>
+            <p class="card-summary">Μια γυναίκα στις ΗΠΑ ταχυδρόμησε κατά λάθος τον γάτο της, ο οποίος ταξίδεψε σχεδόν 900 χιλιόμετρα και βρέθηκε ζωντανός σε αεροδρόμιο της Νεμπράσκα.</p>
+            <a href="https://www.in.gr/2026/12/04/pet-stories/ipa-gynaika-taxydromise-ton-gato-tis-pou-taksidepse-900-xiliometra-mesa-se-dema/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-heading">
+                <span class="section-flag">🌍</span>
+                <h2>Θετικά Νέα από τον Κόσμο</h2>
+                <span class="section-count">10 ειδήσεις</span>
+            </div>
+            <div class="card-grid">
+                
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#16a34a">Περιβάλλον</span>
+                <span class="source">NYT Science</span>
+            </div>
+            <h3 class="card-title">Το μεγαλύτερο πέρασμα άγριας ζωής στον κόσμο άνοιξε κοντά στο Λος Άντζελες</h3>
+            <p class="card-summary">Η γέφυρα Wallis Annenberg κόστισε 114 εκατ. δολάρια και επιτρέπει σε λιοντάρια βουνού, ελάφια, κόγιοτ και δεκάδες άλλα είδη να διασχίζουν με ασφάλεια την πολυσύχναστη λεωφόρο 101.</p>
+            <a href="https://www.nytimes.com/2026/12/02/us/wildlife-crossing-los-angeles.html" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#059669">Καινοτομία</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Σκληρά ανακυκλώσιμο πλαστικό PVC μετατρέπεται σε πολύτιμα λιπαντικά κινητήρων</h3>
+            <p class="card-summary">Μηχανικοί του Virginia Tech ανέπτυξαν διαδικασία που μετατρέπει το δύσκολο PVC σε βασικό συστατικό λιπαντικών, ανοίγοντας νέο δρόμο για την κυκλική οικονομία.</p>
+            <a href="https://www.goodnewsnetwork.org/hard-to-recycle-pvc-plastic-turned-into-valuable-engine-lubricants/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#059669">Καινοτομία</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Τα μεγαλύτερα ηλεκτρικά πλοία του κόσμου: 40 κόμβοι και φόρτιση σε 30 λεπτά</h3>
+            <p class="card-summary">Τα νέα ηλεκτρικά φέρι που θα δρομολογηθούν μεταξύ δανέζικων νησιών το 2028 θα είναι τα μεγαλύτερα και ταχύτερα ηλεκτρικά πλοία στον κόσμο, σηματοδοτώντας επανάσταση στη ναυτιλία.</p>
+            <a href="https://www.goodnewsnetwork.org/worlds-largest-electric-ferries-will-do-40-knots-and-charge-in-30-minutes-when-they-debut-in-2028/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#16a34a">Περιβάλλον</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Η λίμνη Τσαντ διπλασιάστηκε σε μέγεθος μέσα σε 25 χρόνια</h3>
+            <p class="card-summary">Η λίμνη που θεωρούνταν σύμβολο της κλιματικής κρίσης έχει διπλασιαστεί σε όγκο νερού από το 2000, ανοίγοντας δυνατότητες άρδευσης για 60 εκατ. στρέμματα γης.</p>
+            <a href="https://www.goodnewsnetwork.org/lake-chad-more-than-doubles-in-size-over-25-years-upending-reputation-as-symbol-of-the-climate-crisis/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#16a34a">Περιβάλλον</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">50.000 νέα κυπαρίσσια αναζωογονούν ποταμό του Τέξας που ερημώθηκε από πλημμύρες</h3>
+            <p class="card-summary">Εθελοντές συνέλεξαν 850.000 σπόρους από ντόπια δέντρα για να αναδασώσουν τις όχθες ποταμού που καταστράφηκε από καταστροφικές πλημμύρες, σε μια εντυπωσιακή περιβαλλοντική αποκατάσταση.</p>
+            <a href="https://www.goodnewsnetwork.org/50000-newly-planted-cypress-trees-will-help-bring-a-flood-ravaged-texas-river-back-to-life/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#d97706">Κοινωνία</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Ο Warren Buffett εκπληρώνει την υπόσχεσή του: Δισεκατομμύρια σε φιλανθρωπικές οργανώσεις</h3>
+            <p class="card-summary">Ο θρυλικός επενδυτής τηρεί την υπόσχεσή του να δωρίσει σχεδόν όλη του την περιουσία, με δισεκατομμύρια δολάρια να κατευθύνονται σε φιλανθρωπικές οργανώσεις.</p>
+            <a href="https://www.goodnewsnetwork.org/warren-buffett-philanthropy/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#0891b2">Τεχνολογία</span>
+                <span class="source">NYT Science</span>
+            </div>
+            <h3 class="card-title">Πώς η Τεχνητή Νοημοσύνη αλλάζει τα μαθηματικά — και ίσως σύντομα και τη φυσική</h3>
+            <p class="card-summary">Φοιτητές μαθηματικών στο Χάρβαρντ χρησιμοποιούν ΤΝ με εκπληκτικά αποτελέσματα, ενώ επιστήμονες εξετάζουν αν η τεχνολογία μπορεί να επαναστατήσει και στη φυσική.</p>
+            <a href="https://www.nytimes.com/2026/12/01/us/harvard-math-students-artificial-intelligence-experiment.html" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#be185d">Υγεία</span>
+                <span class="source">NYT Science</span>
+            </div>
+            <h3 class="card-title">Νέα στοιχεία για το Alzheimer: Πώς εξαπλώνεται η πρωτεΐνη tau σε νέους ασθενείς</h3>
+            <p class="card-summary">Παράδοξα ευρήματα για τον τρόπο εξάπλωσης της πρωτεΐνης tau σε νέους ασθενείς με Alzheimer ανοίγουν νέους δρόμους για θεραπείες της νόσου.</p>
+            <a href="https://www.nytimes.com/2026/12/01/science/early-onset-alzheimers-tau-spread.html" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#d97706">Κοινωνία</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Σκύλος-οδηγός παρέλαβε «Διδακτορικό» μαζί με την ιδιοκτήτριά του</h3>
+            <p class="card-summary">Ο McGee, σκύλος-βοηθός, περπάτησε στη σκηνή φορώντας ακαδημαϊκή ρόμπα δίπλα στην ιδιοκτήτριά του που έλαβε το διδακτορικό της, σε μια συγκινητική τελετή αποφοίτησης.</p>
+            <a href="https://www.goodnewsnetwork.org/assistance-dog-receives-dogtorate/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <span class="badge" style="background:#16a34a">Περιβάλλον</span>
+                <span class="source">Good News Network</span>
+            </div>
+            <h3 class="card-title">Γκολφ κλαμπ 105 στρεμμάτων στη Μασαχουσέτη μετατρέπεται σε υγρότοπο φύσης</h3>
+            <p class="card-summary">Με χρηματοδότηση 2,8 εκατ. δολαρίων, η περιοχή Pine Grove επιστρέφει στη φυσική της κατάσταση ως υγρότοπος, αποκαθιστώντας το οικοσύστημα που υπήρχε πριν από τη δημιουργία του γηπέδου γκολφ.</p>
+            <a href="https://www.goodnewsnetwork.org/massachusetts-golf-course-is-becoming-a-wetland-wonderland-with-2-8-million-for-rewilding/" class="read-more" target="_blank" rel="noopener">
+                Διαβάστε περισσότερα →
+            </a>
+        </article>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Δημιουργήθηκε αυτόματα με AI · Πηγές: Liberal.gr, Kathimerini, CNN.gr, Capital.gr, Neos Kosmos, Smithsonian Magazine, The National Herald, Μακεδονικό Πρακτορείο Ειδήσεων, GreekReporter.com, in.gr, NYT Science, Good News Network</p>
+        <p style="margin-top:0.4rem">
+            <a href="index.html">Αρχική</a> ·
+            Τελευταία ενημέρωση: 4 Δεκεμβρίου 2026
+        </p>
+    </footer>
+</body>
+</html>
